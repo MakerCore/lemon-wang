@@ -6,7 +6,8 @@ import ShelfIcon from '@/components/ShelfIcon'
 import TimesMasthead from '@/components/TimesMasthead'
 import { MOCK_PRODUCTS } from '@/lib/mock-data'
 import { SHELVES, CAPABILITIES, WINGS } from '@/lib/library'
-import { getAllPosts, getArchivePhotos, getStartHere, callNumberFor } from '@/lib/posts'
+import { getAllPosts, getArchivePhotos, callNumberFor } from '@/lib/posts'
+import NewBadge from '@/components/NewBadge'
 import { getSiteStats } from '@/lib/site-stats'
 
 const RECENT_COUNT = 6
@@ -27,7 +28,7 @@ const PENDING = 'Being catalogued'
 export default function Home() {
   const latest = getAllPosts().slice(0, RECENT_COUNT)
   const archive = getArchivePhotos(ARCHIVE_COUNT)
-  const startHere = getStartHere()
+  const coverStory = getAllPosts()[0]
   const { stats } = getSiteStats()
   ReactDOM.preload('/lemon-portrait.webp', { as: 'image' })
 
@@ -40,6 +41,25 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 items-stretch">
             <div className="flex flex-col gap-6">
               <TimesMasthead />
+
+              {/* Cover story: the newest field note */}
+              {coverStory && (
+                <Link href={`/blog/${coverStory.slug}`} className="group flex gap-4 items-center rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-card)] p-3 pr-5 hover:border-[var(--highlight)] transition-colors max-w-[640px]">
+                  {coverStory.cover && (
+                    <span className="relative shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-[var(--radius)] overflow-hidden">
+                      <Image src={coverStory.cover.src} alt={coverStory.cover.alt} fill sizes="96px" className="object-cover" />
+                    </span>
+                  )}
+                  <span className="flex flex-col gap-1.5 min-w-0">
+                    <span className="flex items-center gap-2">
+                      <NewBadge date={coverStory.date} />
+                      <span className="font-mono text-[11px] uppercase tracking-[2px] text-[var(--text-muted)]">This issue</span>
+                    </span>
+                    <span className="font-sans text-lg sm:text-xl font-bold text-white leading-snug group-hover:text-[var(--highlight)] transition-colors">{coverStory.title}</span>
+                    {coverStory.summary && <span className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">{coverStory.summary}</span>}
+                  </span>
+                </Link>
+              )}
               <h1 className="font-sans text-3xl sm:text-4xl lg:text-[44px] font-black leading-[1.05] tracking-tight text-white">
                 What the world is making — and selling — with{' '}
                 <span className="bg-gradient-to-r from-[#3EC8F0] via-[#FF4FA3] to-[#FFD23F] bg-clip-text text-transparent">full-color</span>{' '}
@@ -62,9 +82,9 @@ export default function Home() {
                 <a href="#shelves" className="font-mono text-sm font-bold bg-[var(--highlight)] text-black rounded px-5 py-3 hover:bg-white transition-colors">
                   Browse the shelves →
                 </a>
-                {startHere && (
-                  <Link href={`/blog/${startHere.slug}`} className="font-mono text-sm text-white border border-[#3a3a3a] rounded px-5 py-3 hover:border-[var(--highlight)] transition-colors">
-                    Start with the best field note
+                {coverStory && (
+                  <Link href={`/blog/${coverStory.slug}`} className="font-mono text-sm text-white border border-[#3a3a3a] rounded px-5 py-3 hover:border-[var(--highlight)] transition-colors">
+                    Read this issue →
                   </Link>
                 )}
               </div>
