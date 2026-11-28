@@ -34,9 +34,9 @@ This year I had 67 recorded one-to-one conversations across seven countries. I c
 1. **A representative business.** They stand for a type of user, not only themselves.
 2. **Real scale.** Not an occasional hobby.
 3. **Experience with 3D printing.** They can explain their own workflow; they aren't beginners.
-4. **We've already talked.** On a call or online, and they're happy to share and to test.
+4. **We've already talked.** On a call or online, and they're happy to share how they work.
 
-At the end of November, those four filters took me to two studios on two consecutive days.
+Both are end users: they don't make printers, they make things with them, for customers who pay. At the end of November, those four filters took me to their studios on two consecutive days.
 
 ## Monday, near Cologne: a side business
 
