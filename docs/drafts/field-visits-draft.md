@@ -50,7 +50,7 @@ What surprised me most was how they talk about AI. Unlike many people I've met i
 
 Jeroen Zijlstra founded [5 A.M. Studios](https://www.5am.studio) in Amsterdam in 2002. They take stop-motion from puppet-making all the way to shooting, in-house. The day I visited, a director from Shanghai was getting ready to take puppets made there back to China for her shoot.
 
-It wasn't an interview in one direction. I shared what I had collected on LAIKA and the photos from the shows I'd visited in the UK; Jeroen explained how his industry actually works.
+It wasn't an interview in one direction. I shared my notes from a LAIKA talk I'd attended, and photos from the shows I'd visited in the UK; Jeroen explained how his industry actually works.
 
 ## Why only the visit could show me this
 
