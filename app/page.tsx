@@ -70,8 +70,8 @@ export default function Home() {
                   I&apos;m Lemon Wang, product manager for full-color 3D printers at Flashforge.
                 </p>
                 <p className="text-[17px] lg:text-[19px] text-white leading-relaxed">
-                  This year I walked expos and factories in 7 countries — the UK, France, Germany, Belgium, the
-                  Netherlands, Spain and Portugal.
+                  This year I walked expos and factories in 6 countries — the UK, France, Germany, the Netherlands,
+                  Spain and Portugal.
                 </p>
                 <p className="text-[17px] lg:text-[19px] text-[#c9c9c9] leading-relaxed">
                   I go so you don&apos;t have to — and shelve what I find by application: what people make, who buys

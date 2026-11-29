@@ -29,7 +29,7 @@ A simulation is built from what is already in the data. What about the people wh
 
 ## How I choose who to visit
 
-This year I had 67 recorded one-to-one conversations across seven countries. I can't visit everyone, so I use four filters:
+This year I had 67 recorded one-to-one conversations across six countries. I can't visit everyone, so I use four filters:
 
 1. **A representative business.** They stand for a type of user, not only themselves.
 2. **Real scale.** Not an occasional hobby.

@@ -32,7 +32,7 @@ export default function Image() {
             Who&apos;s making money with full-color 3D printing
           </div>
           <div style={{ fontSize: 32, color: '#999999', marginTop: 24, lineHeight: 1.4 }}>
-            Field research from 7 countries, shelved by application.
+            Field research from 6 countries, shelved by application.
           </div>
         </div>
         <div
