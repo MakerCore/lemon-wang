@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Footer from '@/components/Footer'
 import ShelfIcon from '@/components/ShelfIcon'
 import TimesMasthead from '@/components/TimesMasthead'
-import { MOCK_PRODUCTS } from '@/lib/mock-data'
+import { labProjects } from '@/lib/lab-projects'
 import { SHELVES, CAPABILITIES, WINGS } from '@/lib/library'
 import { getAllPosts, getArchivePhotos, callNumberFor } from '@/lib/posts'
 import NewBadge from '@/components/NewBadge'
@@ -15,12 +15,6 @@ const ARCHIVE_COUNT = 7
 /** Archive tiles that span two columns. */
 const WIDE_TILES = [0, 4]
 
-const LAB = [
-  'Vibe Coding — AI micro-products',
-  'A 200K-word novel',
-  '20+ AI music tracks',
-]
-
 const PENDING = 'Being catalogued'
 
 /* ─── Page ─── */
@@ -28,7 +22,8 @@ const PENDING = 'Being catalogued'
 export default function Home() {
   const latest = getAllPosts().slice(0, RECENT_COUNT)
   const archive = getArchivePhotos(ARCHIVE_COUNT)
-  const coverStory = getAllPosts()[0]
+  const [coverStory] = latest
+  const coverCall = coverStory && callNumberFor(coverStory)
   const { stats } = getSiteStats()
   ReactDOM.preload('/lemon-portrait.webp', { as: 'image' })
 
@@ -51,9 +46,12 @@ export default function Home() {
                     </span>
                   )}
                   <span className="flex flex-col gap-1.5 min-w-0">
-                    <span className="flex items-center gap-2">
+                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-mono text-[11px] uppercase tracking-[2px] text-[var(--text-muted)]">This issue</span>{' '}
+                      {coverCall && (
+                        <span className="font-mono text-[11px] font-bold" style={{ color: coverCall.color }}>{coverCall.code}</span>
+                      )}{' '}
                       <NewBadge date={coverStory.date} />
-                      <span className="font-mono text-[11px] uppercase tracking-[2px] text-[var(--text-muted)]">This issue</span>
                     </span>
                     <span className="font-sans text-lg sm:text-xl font-bold text-white leading-snug group-hover:text-[var(--highlight)] transition-colors">{coverStory.title}</span>
                     {coverStory.summary && <span className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">{coverStory.summary}</span>}
@@ -271,8 +269,8 @@ export default function Home() {
                 const call = callNumberFor(p)
                 return (
                   <Link key={p.slug} href={`/blog/${p.slug}`} className="grid grid-cols-1 sm:grid-cols-[90px_1fr_100px] gap-1 sm:gap-6 items-baseline py-4 border-b border-[var(--border)] group">
-                    <span className="font-mono text-xs font-bold" style={{ color: call?.color ?? '#555' }}>{call?.code ?? '—'}</span>
-                    <span className="font-sans text-base font-semibold text-white group-hover:text-[var(--highlight)] transition-colors">{p.title}</span>
+                    <span className="font-mono text-xs font-bold" style={{ color: call?.color ?? '#555' }}>{call?.code ?? '—'}</span>{' '}
+                    <span className="font-sans text-base font-semibold text-white group-hover:text-[var(--highlight)] transition-colors">{p.title}</span>{' '}
                     <span className="font-mono text-[11px] text-[var(--text-muted)] sm:text-right">{p.date}</span>
                   </Link>
                 )
@@ -291,7 +289,7 @@ export default function Home() {
                   <Link key={photo.src} href={`/blog/${post.slug}`} className={`relative rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border)] group ${WIDE_TILES.includes(i) ? 'col-span-2' : ''}`}>
                     <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover group-hover:scale-[1.03] transition-transform" />
                     <span className="absolute left-0 right-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent font-mono text-[11px] text-white">
-                      {call && <span className="text-[var(--highlight)] mr-2">{call.code}</span>}{photo.caption}
+                      {call && <span className="text-[var(--highlight)] mr-2">{call.code}{' '}</span>}{photo.caption}
                     </span>
                   </Link>
                 )
@@ -311,16 +309,18 @@ export default function Home() {
                   <Link href="/promax" className="text-[#CC0000] hover:text-white">ProMax&apos;s column →</Link>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {LAB.map(l => (
-                  <span key={l} className="border border-[#2e2e2e] rounded-full px-4 py-2 text-sm text-[var(--text-secondary)]">{l}</span>
+              <p className="text-sm text-[var(--text-secondary)]">
+                Vibe Coding — AI micro-products · A 200K-word novel · 20+ AI music tracks
+              </p>{' '}
+              <ul className="flex flex-wrap gap-2">
+                {labProjects.map(project => (
+                  <li key={project.slug}>
+                    <Link href={`/about#${project.slug}`} className="inline-block border border-[#2e2e2e] rounded-full px-4 py-2 text-sm text-[var(--text-secondary)] hover:border-[var(--highlight)] hover:text-white">
+                      {project.name}
+                    </Link>{' '}
+                  </li>
                 ))}
-                {MOCK_PRODUCTS.map(p => (
-                  <span key={p.slug} className="border border-[#2e2e2e] rounded-full px-4 py-2 text-sm text-[var(--text-secondary)]">
-                    {p.name}{p.status === 'live' ? ' (live)' : ''}
-                  </span>
-                ))}
-              </div>
+              </ul>
             </div>
           </section>
 

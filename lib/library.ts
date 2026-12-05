@@ -127,7 +127,7 @@ export const CAPABILITIES: Capability[] = [
 /** Wings B–E: across all applications. */
 export const WINGS = [
   { code: 'B', name: 'Industry', blurb: 'Pricing, positioning, who competes where.', href: '/blog' },
-  { code: 'C', name: 'Markets', blurb: 'US: demand proven by Hero Forge and LAIKA. Europe: print bureaus on industrial machines are hunting for cheaper ones.' as string | undefined, href: undefined as string | undefined },
+  { code: 'C', name: 'Markets', blurb: 'US: demand proven by Hero Forge and LAIKA. Europe: print bureaus on industrial machines are hunting for cheaper ones.', href: '/library/tabletop-wargaming#findings' },
   { code: 'D', name: "User's Voice", blurb: '1,486 raw user voices: FDM Multicolor and Resin LCD.', href: 'https://fdm-multicolor.usersvoice.lemon.wang' },
   { code: 'E', name: 'Method', blurb: "Lemon's MDM: start from the technology's mission, not the user.", href: '/lmt' },
 ]

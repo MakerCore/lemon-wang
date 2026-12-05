@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/lmt`, changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${BASE}/about`, changeFrequency: 'monthly' as const, priority: 0.6 },
     ...SHELVES.filter(s => s.status === 'open').map(s => ({ url: `${BASE}/library/${s.slug}`, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    { url: `${BASE}/tools`, changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${BASE}/tools/print-cost`, changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${BASE}/tools/uv-data-engine`, changeFrequency: 'monthly' as const, priority: 0.5 },
   ].map(r => ({ ...r, lastModified: new Date() }))

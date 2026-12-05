@@ -24,24 +24,3 @@ export const MOCK_POSTS = [
     body: 'Ideas are cheap. Execution is everything. The gap between ideas and things is smaller than fear makes it.',
   },
 ];
-
-export const MOCK_PRODUCTS = [
-  {
-    slug: 'solostack',
-    name: 'SoloStack',
-    status: 'building',
-    tagline: 'The toolkit for one-person companies. Ship faster, stay independent.',
-  },
-  {
-    slug: 'vibefm',
-    name: 'VibeFM',
-    status: 'live',
-    tagline: 'AI-generated radio. What machines compose when no one is listening.',
-  },
-  {
-    slug: 'draftzero',
-    name: 'DraftZero',
-    status: 'building',
-    tagline: 'A writing system for people who never finish things.',
-  },
-];

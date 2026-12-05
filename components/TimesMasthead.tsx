@@ -42,19 +42,22 @@ function StackedWordmark({ className }: { className: string }) {
           <stop offset="1" stopColor="#fff" stopOpacity="0.28" />
         </linearGradient>
       </defs>
-      <text x="0" y="66" textLength={W} lengthAdjust="spacingAndGlyphs" fill="#ffffff" style={{ ...font, fontSize: 76 }}>FULL-COLOR</text>
+      <text x="0" y="66" textLength={W} lengthAdjust="spacingAndGlyphs" fill="#ffffff" style={{ ...font, fontSize: 76 }}>FULL-COLOR</text>{' '}
+      <defs>
+        <text id="fct-times" {...times}>TIMES</text>
+      </defs>
       <rect x="0" y="82" width={W} height="2" fill="#ffffff" opacity="0.35" />
       {/* soft shadow on the page */}
-      <text {...times} x={DEPTH + 4} y={208 + DEPTH + 6} fill="#000" opacity="0.55" filter="url(#fct-shadow)">TIMES</text>
+      <use href="#fct-times" x={DEPTH + 4} y={DEPTH + 6} fill="#000" opacity="0.55" filter="url(#fct-shadow)" />
       {/* extruded glass body: stacked layers toward the bottom-right */}
       {Array.from({ length: DEPTH }, (_, i) => DEPTH - i).map(d => (
-        <text key={d} {...times} x={d * 0.8} y={208 + d} fill="url(#fct-deep)" fillOpacity={0.9}>TIMES</text>
+        <use key={d} href="#fct-times" x={d * 0.8} y={d} fill="url(#fct-deep)" fillOpacity={0.9} />
       ))}
       {/* front face */}
-      <text {...times} fill="url(#fct-spectrum)" fillOpacity="0.62">TIMES</text>
-      <text {...times} fill="url(#fct-hi)">TIMES</text>
-      <text {...times} fill="url(#fct-lo)">TIMES</text>
-      <text {...times} fill="none" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="1.1">TIMES</text>
+      <use href="#fct-times" fill="url(#fct-spectrum)" fillOpacity="0.62" />
+      <use href="#fct-times" fill="url(#fct-hi)" />
+      <use href="#fct-times" fill="url(#fct-lo)" />
+      <use href="#fct-times" fill="none" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="1.1" />
     </svg>
   )
 }
@@ -79,9 +82,9 @@ export default function TimesMasthead() {
     <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
       <StackedWordmark className="w-[260px] sm:w-[340px] lg:w-[380px] h-auto" />
       <div className="flex flex-col gap-1.5 pb-1 font-mono text-[11px] uppercase tracking-[2px] text-[var(--text-muted)]">
-        <span className="text-white">{issue.label}</span>
-        <span>Field reports on full-color 3D printing</span>
-        <span>by Lemon Wang</span>
+        <span className="text-white">{issue.label}</span>{' '}
+        <span>Field reports on full-color 3D printing</span>{' '}
+        <span>by Lemon Wang</span>{' '}
         <span className="text-[var(--highlight)] [word-spacing:0.6em]">Solo. Sour. Sovereign.</span>
       </div>
     </div>

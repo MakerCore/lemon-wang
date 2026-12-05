@@ -1,5 +1,6 @@
 'use client';
 
+import { labProjects } from '@/lib/lab-projects';
 import { useEffect, useRef } from 'react';
 import Footer from '@/components/Footer';
 
@@ -25,10 +26,11 @@ function useFadeIn() {
   return ref;
 }
 
-function FadeSection({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function FadeSection({ children, className = '', id }: { children: React.ReactNode; className?: string; id?: string }) {
   const ref = useFadeIn();
   return (
     <section
+      id={id}
       ref={ref as React.RefObject<HTMLElement>}
       className={className}
       style={{
@@ -60,25 +62,21 @@ const projects = [
     name: 'TokenBadge',
     desc: 'Personal photos → touchable 3D relief keychains.',
     status: 'BUILDING' as const,
-    href: '#',
   },
   {
     name: 'MakerCore',
     desc: 'Distributed on-demand manufacturing infrastructure.',
     status: 'BUILDING' as const,
-    href: '#',
   },
   {
     name: 'BoBoBlob',
     desc: "A creative kit that makes children's imagination physical.",
     status: 'EXPLORING' as const,
-    href: '#',
   },
   {
     name: 'Source · 源',
     desc: 'Life moments → permanent physical proof. Titanium.',
     status: 'EXPLORING' as const,
-    href: '#',
   },
 ];
 
@@ -362,7 +360,7 @@ export default function AboutPage() {
           </FadeSection>
 
           {/* ──────────────── SEC 5: THINGS I'VE BUILT ──────────────── */}
-          <FadeSection>
+          <FadeSection id="work" className="scroll-mt-20">
             <div className="border-l-2 border-[#CCFF00] pl-6 mb-8">
               <span className="font-mono text-[10px] tracking-[3px] text-[#CCFF00] uppercase">04 / Projects</span>
             </div>
@@ -376,18 +374,9 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {projects.map((p) => {
                 const s = statusStyle[p.status];
-                const isExternal = p.href !== '#';
-                return (
-                  <a
-                    key={p.name}
-                    href={p.href}
-                    target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
-                    className="group flex flex-col rounded-lg p-5 border transition-colors duration-200 cursor-pointer"
-                    style={{ background: '#111', borderColor: '#1e1e1e' }}
-                    onMouseEnter={e => ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(204,255,0,0.35)')}
-                    onMouseLeave={e => ((e.currentTarget as HTMLElement).style.borderColor = '#1e1e1e')}
-                  >
+                const cardClass = 'flex flex-col rounded-lg p-5 border border-[#1e1e1e] bg-[#111]';
+                const content = (
+                  <>
                     <div className="flex items-start justify-between gap-2 mb-3">
                       <span className="font-mono font-bold text-sm text-white leading-snug">{p.name}</span>
                       <span
@@ -398,7 +387,14 @@ export default function AboutPage() {
                       </span>
                     </div>
                     <p className="font-sans text-[#888] text-xs leading-relaxed">{p.desc}</p>
+                  </>
+                );
+                return p.href ? (
+                  <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className={`${cardClass} hover:border-[#CCFF00]/35 transition-colors`}>
+                    {content}
                   </a>
+                ) : (
+                  <div key={p.name} className={cardClass}>{content}</div>
                 );
               })}
 
@@ -413,6 +409,15 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
+            <h3 className="mt-10 mb-4 font-mono text-lg font-bold text-white">The Lab</h3>
+            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {labProjects.map(project => (
+                <div key={project.slug} id={project.slug} className="scroll-mt-20 rounded-lg border border-[#1e1e1e] bg-[#111] p-5 target:border-[#CCFF00]">
+                  <dt className="font-mono text-sm font-bold text-white">{project.name}</dt>
+                  <dd className="mt-2 text-xs leading-relaxed text-[#aaa]">{project.description}</dd>
+                </div>
+              ))}
+            </dl>
           </FadeSection>
 
           {/* ──────────────── SEC 6: RIGHT NOW ──────────────── */}

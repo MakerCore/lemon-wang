@@ -1,6 +1,4 @@
-'use client';
-
-import { Mail, Github, Linkedin, MessageCircle, BookOpen } from 'lucide-react';
+import { Mail, Github, Linkedin } from 'lucide-react';
 
 // X (Twitter) icon component
 const XIcon = ({ className }: { className?: string }) => (
@@ -18,8 +16,6 @@ const socialIcons = [
   { icon: XIcon, href: 'https://x.com/Lemonning0624', label: 'X' },
   { icon: Github, href: 'https://github.com/MakerCore/lemon-wang', label: 'GitHub' },
   { icon: Linkedin, href: 'https://www.linkedin.com/in/lemonwang0624', label: 'LinkedIn' },
-  { icon: MessageCircle, href: '#', label: '公众号' },
-  { icon: BookOpen, href: '#', label: '小红书' },
 ];
 
 export default function Footer() {
@@ -30,8 +26,7 @@ export default function Footer() {
           {/* Left - Copyright */}
           <div>
             <a 
-              href="#"
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              href="/"
               className="font-mono text-xs text-[var(--text-muted)] hover:text-[var(--highlight)] transition-colors cursor-pointer"
             >
               © 2026 lemon.wang
